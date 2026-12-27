@@ -3,7 +3,7 @@ import { motion, MotionConfig } from 'motion/react'
 import { image } from 'motion/react-client'
 
 // ===== config =====
-const BRAND = 'Arjuna Travel'
+const BRAND = 'Arjuna Transport Service'
 const LOGO = '../public/LOGO.jpg' // taruh file di public/, lalu isi 'logo.png'
 const WA_NUMBER = '6281329679479' // ganti
 const waLink = (text) =>
@@ -91,7 +91,7 @@ const text = {
       'Sewa dengan driver',
       'Rombongan VVIP',
     ],
-    hello: 'Halo Arjuna Travel, saya tertarik dengan',
+    hello: 'Halo Arjuna Transport Service, saya tertarik dengan',
     tagline: 'Tour, travel, dan sewa mobil di Jawa Tengah.',
   },
   en: {
@@ -138,7 +138,7 @@ const text = {
       'Rental with driver',
       'VVIP group',
     ],
-    hello: 'Hello Arjuna Travel, I am interested in',
+    hello: 'Hello Arjuna Transport Service, I am interested in',
     tagline: 'Tours, travel, and car rental in Central Java.',
   },
 }
