@@ -4,7 +4,7 @@ import { image } from 'motion/react-client'
 
 // ===== config =====
 const BRAND = 'Arjuna Transport Service'
-const LOGO = '../public/LOGO.jpg' // taruh file di public/, lalu isi 'logo.png'
+const LOGO = '/LOGO.jpg' // taruh file di public/, lalu isi 'logo.png'
 const WA_NUMBER = '6281329679479' // ganti
 const waLink = (text) =>
   `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
@@ -28,7 +28,7 @@ const CARS = [
       '/cars/avanza.png',
   },
   {
-    name:"Honda Mobilio", price:300000,image:'../public/cars/mobilio.png'
+    name:"Honda Mobilio", price:300000,image:'/cars/mobilio.png'
   },
   { name: 'Honda Brio', price: 300000, image: '/cars/brio.png' },
   {
@@ -41,7 +41,7 @@ const CARS = [
   {
     name:'Mobil Lainnya',
     driver: true,
-    image:"../public/cars/pajero.png"
+    image:"/cars/pajero.png"
   }
 ]
 
