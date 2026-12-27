@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-cream font-sans text-ink;
+}
+h1,
+h2,
+h3 {
+  @apply font-display;
+}
+a:focus-visible,
+button:focus-visible {
+  @apply outline outline-4 outline-offset-2 outline-sunset;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

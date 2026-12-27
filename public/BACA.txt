@@ -1,0 +1,1 @@
+Taruh logo.png di public/, lalu innova.jpg dan brio.jpg di public/cars/
