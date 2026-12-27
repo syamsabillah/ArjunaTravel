@@ -446,11 +446,12 @@ const field =
 function Booking() {
   const { t } = useLang()
   const [data, setData] = useState({
-    name: '',
-    service: '0',
-    date: '',
-    people: 2,
-    car: '',
+   name: '',
+  service: '0',
+  startDate: '',
+  endDate: '',
+  people: 2,
+  car: '',
   })
 
   // Only cars without driver: true are available for self-drive rental.
@@ -475,20 +476,31 @@ function Booking() {
   }
 
   const submit = (e) => {
-    e.preventDefault()
+    
+  e.preventDefault()
 
-    const serviceName = t.options[Number(data.service)]
-    const carInfo = isSelfDrive && selectedCar
-      ? `\n${t.car}: ${selectedCar.name}${
-          selectedCar.price
-            ? `\nHarga: Rp ${selectedCar.price.toLocaleString('id-ID')}`
-            : ''
-        }`
-      : ''
+  const serviceName = t.options[Number(data.service)]
 
-    const msg = `${t.hello} ${serviceName}.\n${t.name}: ${data.name}.\n${t.date}: ${data.date}.\n${t.people}: ${data.people}.${carInfo}`
-    window.open(waLink(msg), '_blank', 'noopener,noreferrer')
-  }
+  if (new Date(data.endDate) < new Date(data.startDate)) {
+  alert('Tanggal selesai tidak boleh sebelum tanggal mulai.')
+  return
+}
+  const carInfo = isSelfDrive && selectedCar
+    ? `\n${t.car}: ${selectedCar.name}${
+        selectedCar.price
+          ? `\nHarga: Rp ${selectedCar.price.toLocaleString('id-ID')}`
+          : ''
+      }`
+    : ''
+
+  const msg = `${t.hello} ${serviceName}.
+${t.name}: ${data.name}.
+Tanggal mulai: ${data.startDate}.
+Tanggal selesai: ${data.endDate}.
+${t.people}: ${data.people}.${carInfo}`
+
+  window.open(waLink(msg), '_blank', 'noopener,noreferrer')
+}
 
   return (
     <section id="pesan" className="mx-auto max-w-2xl scroll-mt-28 px-5 py-20">
@@ -545,10 +557,25 @@ function Booking() {
           </label>
         )}
 
-        <label>
-          {t.date}
-          <input type="date" {...bind('date')} />
-        </label>
+      <div className="sm:col-span-2 grid grid-cols-2 gap-3">
+  <label>
+    Tanggal mulai
+    <input
+      type="date"
+      {...bind('startDate')}
+      min={new Date().toISOString().split('T')[0]}
+    />
+  </label>
+
+  <label>
+    Tanggal selesai
+    <input
+      type="date"
+      {...bind('endDate')}
+      min={data.startDate || new Date().toISOString().split('T')[0]}
+    />
+  </label>
+</div>
 
         <label>
           {t.people}
